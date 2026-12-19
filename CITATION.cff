@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite the paper when using these results or the accompanying software."
+type: software
+title: "Minimum indices of binary orthogonal arrays"
+authors:
+  - family-names: Gray
+    given-names: Jason
+preferred-citation:
+  type: manuscript
+  title: "Minimum indices of binary orthogonal arrays"
+  authors:
+    - family-names: Gray
+      given-names: Jason
+  year: 2026

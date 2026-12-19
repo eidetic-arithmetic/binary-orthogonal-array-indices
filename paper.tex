@@ -1,0 +1,275 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{ink}{HTML}{194E63}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\A}{\mathcal A}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\OA}{\operatorname{OA}}
+\title{Minimum indices of binary orthogonal arrays\\[-1pt]
+\large Integer face sums and repeated rows at strengths eight and nine}
+\author{Jason Gray\thanks{Assisted by OpenAI Astra and Anthropic Claude.}}
+\date{}
+\hypersetup{pdftitle={Minimum indices of binary orthogonal arrays},pdfauthor={Jason Gray}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The smallest binary orthogonal array on 15 columns of strength eight
+has 8192 rows. On 16 columns at that strength at least 12288 rows are
+needed. Both bounds allow repeated rows. The proof uses sums over faces
+of a cube to bound the number of equal row pairs. A pointwise identity
+for the multiplicities then forces certain Walsh coefficients to vanish.
+Dividing a quadratic polynomial in cube adjacency by two gives an
+integer operator that excludes the last cases.
+\end{abstract}
+
+\section{The two bounds}
+A binary $\OA(N,m,2,t)$ has $N$ rows in $\F_2^m$. Each word of length
+$t$ occurs equally often on every choice of $t$ columns. This common
+multiplicity $\lambda=N/2^t$ is the \emph{index}. Write $L(m,t)$ for
+the least positive index. Coincident rows are allowed throughout.
+
+Table~1 of Boyvalenkov, Marinova, and Stoyanova \cite{bms} gives
+$26$--$32$ for $(15,8)$ and $(16,9)$, and $39$--$64$ for $(16,8)$.
+The following results determine the first two entries and narrow the
+third.
+
+\begin{theorem}\label{ta}
+$L(15,8)=L(16,9)=32$.
+\end{theorem}
+
+\begin{theorem}\label{tb}
+$48\le L(16,8)=L(17,9)\le64$. Every feasible odd index for either
+of these parameters is at least $81$.
+\end{theorem}
+
+Thus the second minimum is one of $48,50,52,54,56,58,60,62,64$.
+Whether index 48 occurs remains open in this argument.
+
+\paragraph{Why retain repeated rows?}
+The usual neighbor inequality gives an upper bound on weighted Fourier
+energy. Integer face sums give lower bounds on the same energy. At three
+indices these almost meet. The difference bounds the mass of the
+nonnegative function $\binom f2$, where $f$ is the multiplicity of a
+row. We use $f^2-f=2\binom f2$ to remove frequencies, then apply a second
+integer operator. At index 44 the final two tests give incompatible
+bounds, $3Y_{14}\le270$ and $3Y_{14}\ge272$.
+
+The spectral and linear programming background is classical
+\cite{bgs}. Polynomial transforms of Hamming adjacency are studied in
+particular by Krotov, \"Ozbudak, and Potapov \cite[Proposition~17 and
+Lemma~18]{kop}. We give the required inequalities explicitly.
+
+\newpage
+\section{One calculation on two cubes}
+Take $n\in\{16,17\}$. Let $a(x)$ count the copies of row $x$ in a
+strength-eight array on $n-1$ coordinates, of index $\lambda$. Define
+a table on the $n$-cube by
+\[
+ f(x,0)=a(x),\qquad f(x,1)=a(\bar x),
+\]
+where $\bar x$ is the bitwise complement. For $A\subseteq[n]$ use the
+characters $\chi_A(x)=(-1)^{\sum_{i\in A} x_i}$ and
+$\widehat f(A)=\E_x f(x)\chi_A(x)$ with the uniform average.
+Strength $t$ is equivalent to vanishing at all weights $1$ through $t$.
+Indeed, each nonconstant character on such a projection sums to zero
+under uniform counts. Conversely each pattern indicator is a product
+of factors $(1\pm\chi_{\{i\}})/2$.
+
+The extension multiplies the unnormalized coefficient for $A$ in the
+old coordinates by $1+(-1)^{|A|+\epsilon}$ when the new coordinate has
+indicator $\epsilon$. Thus odd weights vanish, as do positive even
+weights up to eight. The extension has strength nine and index
+$\lambda$. Conversely, fixing one coordinate of any strength-nine array
+and deleting it gives strength eight at the same index. The two sets of
+attainable indices agree.
+
+Put $q=2^{n-9}$, $\mu=\lambda/q$, and
+\[
+ c_A=q\widehat f(A)=2^{-9}\sum_x f(x)\chi_A(x),\qquad
+ Y_w=\sum_{|A|=w}c_A^2,\qquad D=\sum_x\binom{a(x)}2 .
+\]
+The only possible nonconstant weights are $10,12,14,16$. Sums over $w$
+below run over these weights. We have $c_\varnothing=\lambda$.
+
+\begin{lemma}\label{parity}
+Each $c_A$ at these four weights is integral and congruent to
+$\lambda$ modulo two.
+\end{lemma}
+\begin{proof}
+For $B\subseteq A$, the mass of rows equal to one on $B$ is
+$\lambda 2^{9-|B|}$ if $|B|\le9$. Expand
+$\chi_A=\prod_{i\in A}(1-2x_i)$. All higher terms are even after division
+by $2^9$, so for $w=|A|$ we obtain
+\[
+ c_A=\lambda\sum_{j=0}^9(-1)^j\binom wj+2z_A
+ =-\lambda\binom{w-1}{9}+2z_A,\qquad z_A\in\Z.
+\]
+The four binomial coefficients are $1,55,715,5005$, all odd.
+\end{proof}
+
+Cube adjacency $\A$ sums the values at the $n$ neighbors. On weight $w$
+its eigenvalue is $n-2w$. As $\sum_x f(x)^2=512\lambda+4D$, Parseval
+and $\E f\A f\ge0$ give
+\begin{equation}\label{eq:energy}
+ \sum_wY_w=q\lambda-\lambda^2+\frac q{128}D,\qquad
+ \sum_w(2w-n)Y_w\le n\lambda^2 .
+\end{equation}
+Subtract $(20-n)$ times the first relation from the second and divide
+by four. Writing $J=Y_{12}+2Y_{14}+3Y_{16}$ gives
+\begin{equation}\label{eq:cost}
+ J+\delta D\le B,\qquad
+ B=\lambda\left(5\lambda-\frac{(20-n)q}{4}\right),\qquad
+ \delta=\frac{(20-n)q}{512}.
+\end{equation}
+
+\newpage
+\section{Face sums bound the number of repeated rows}
+For $n=16$, $\delta=1$ and $B=\lambda(5\lambda-128)$.
+For $n=17$, $\delta=3/2$ and $B=\lambda(5\lambda-192)$.
+Nonnegativity in \eqref{eq:cost} rules out positive indices below
+26 and 39, respectively. At odd indices Lemma~\ref{parity} gives
+$Y_w\ge\binom nw$. For $n=16$ already $4\binom{16}{10}>16\cdot31^2$.
+For $n=17$ the second inequality of \eqref{eq:energy} gives
+\[
+ 17\lambda^2\ge3\binom{17}{10}+7\binom{17}{12}
+                  +11\binom{17}{14}+15\binom{17}{16}
+             =109395>17\cdot80^2 .
+\]
+Seven even indices remain below the lower bounds in the theorems.
+
+For $I\subseteq[n]$ of size $r$ let
+\[
+ F=(\A+(20-n)\operatorname{Id})f,\qquad
+ H_I(x)=\sum_{\operatorname{supp}(y)\subseteq I} F(x+y).
+\]
+The integer-valued $H_I$ has mean $h=2^r20\lambda/q$.
+Write $\theta=h-\lfloor h\rfloor$.
+
+\begin{lemma}\label{faces}
+With $\binom ur=0$ for $r>u$, one has
+\begin{equation}\label{eq:faces}
+ \sum_{j=1}^3 j^2\binom{n-10-2j}{r}Y_{10+2j}
+ \ \ge\ \binom nr\left(\frac{q}{4\cdot2^r}\right)^2\theta(1-\theta).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Averaging $(H_I-\lfloor h\rfloor)(H_I-\lfloor h\rfloor-1)\ge0$
+shows $\Var H_I\ge\theta(1-\theta)$. The first operator kills weight
+ten and multiplies weight $10+2j$ by $-4j$. The face sum kills each
+character meeting $I$ and multiplies the others by $2^r$. Parseval
+now gives the claim after summing over the $\binom nr$ choices of $I$.
+A support of weight $w$ survives exactly $\binom{n-w}r$ times.
+\end{proof}
+
+The three coefficients below multiply $Y_{12},Y_{14},Y_{16}$ in
+\eqref{eq:faces}. Write $R$ for its right side. In every row the left
+side is at most $c_1J$, where $c_1$ is the first coefficient.
+Hence $\delta D\le B-R/c_1$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrcrrl@{}}
+\toprule
+$n$ & $\lambda$ & $r$ & $h$ & $(c_1,c_2,c_3)$ & $R$ & $B$ & Consequence \\
+\midrule
+16 &26 &2& $65/4$ &(6,4,0)   &1440 &52   & $B<R/c_1$\\
+16 &28 &2& $35/2$ &(6,4,0)   &1920 &336  & $D\le16$\\
+16 &30 &3& $75/2$ &(4,0,0)   &2240 &660  & $D\le100$\\
+\addlinespace
+17 &40 &2& $25/2$ &(10,12,0) &8704 &320  & $B<R/c_1$\\
+17 &42 &4& $105/2$&(5,0,0)   &9520 &756  & $B<R/c_1$\\
+17 &44 &3& $55/2$ &(10,4,0)  &10880&1232 & $D\le96$\\
+17 &46 &4& $115/2$&(5,0,0)   &9520 &1748 & $B<R/c_1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Four rows are impossible. For the row at 44 keep the sharper consequence
+$16Y_{14}+30Y_{16}+15D\le1440$, obtained by subtracting
+$10Y_{12}+4Y_{14}\ge10880$ from ten times \eqref{eq:cost}.
+
+\newpage
+\section{Removing high weights and finishing the proof}
+\begin{lemma}\label{tail}
+For each of the three remaining rows, $c_A=0$ whenever $|A|>2n-20$.
+\end{lemma}
+\begin{proof}
+Let $d(x)=\binom{f(x)}2$. Its total mass is $2D$.
+The product $\chi_B\chi_C=\chi_{B\triangle C}$ has weight at most
+$2n-|B|-|C|$. Hence two nonconstant terms of $f$ cannot contribute to
+$\widehat{f^2}(A)$ at such an $A$. Taking the coefficient of
+$f^2-f=2d$ gives
+\[
+    \sum_x d(x)\chi_A(x)=256(2\mu-1)c_A .
+\]
+The multipliers at indices $28,30,44$ are $-144,-136,-168$.
+By Lemma~\ref{parity}, a nonzero right side has magnitude at least
+$288,272,336$, respectively. The corresponding upper bounds $2D$
+are $32,200,192$.
+\end{proof}
+
+Let $\A_2$ sum over points at distance two. Counting two-step walks gives
+$\A^2=n\operatorname{Id}+2\A_2$, so the operator below has integer entries.
+\[
+ \G=\frac{(\A+(20-n)\operatorname{Id})(\A+(24-n)\operatorname{Id})}{2}
+   =\begin{cases}
+    24\operatorname{Id}+6\A+\A_2& n=16,\\
+    19\operatorname{Id}+5\A+\A_2& n=17 .
+   \end{cases}
+\]
+Its eigenvalue at weight $w$ is $2(10-w)(12-w)$.
+
+\begin{proof}[Proof of Theorems~\ref{ta} and~\ref{tb}]
+For $n=16$, Lemma~\ref{tail} leaves only weights ten and twelve besides
+the constant. Thus $\G f$ is constant with value $240\lambda/128$.
+At 28 this is $105/2$, and at 30 it is $225/4$. Neither is an integer.
+
+For $n=17$ at index 44, weight sixteen vanishes. Only weight fourteen
+can remain in $\G f$ beyond its mean $165/4$. Summing on a one-face
+gives mean $165/2$, hence variance at least $1/4$. The surviving
+coefficients are $2\cdot16 c_A/256=c_A/8$. Each survives for three
+choices of the coordinate. Summing the variances gives
+$3Y_{14}/64\ge17/4$, so $3Y_{14}\ge272$. The last inequality of
+Section~3 gives $3Y_{14}\le270$.
+
+For the upper bounds, partition the original coordinates into blocks
+of sizes $(5,5,5)$ or $(5,5,6)$. Require equal parities in the three
+blocks. The two independent checks give $2^{13}$ or $2^{14}$ rows.
+The three nonzero dual words have weights $(10,10,10)$ or $(10,11,11)$.
+Projection to any eight coordinates is onto, since a proper image would
+give a dual word supported on those coordinates. Its fibers have equal
+size. This supplies indices 32 and 64, and the extension gives the
+strength-nine arrays.
+\end{proof}
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{bgs} J.~Bierbrauer, K.~Gopalakrishnan, and D.~R.~Stinson.
+Orthogonal arrays, resilient functions, error-correcting codes, and linear
+programming bounds. \emph{SIAM J. Discrete Math.} 9 (1996), 424--452.
+\href{https://doi.org/10.1137/S0895480194270950}{doi:10.1137/S0895480194270950}.
+\bibitem{bms} P.~Boyvalenkov, T.~Marinova, and M.~Stoyanova.
+Nonexistence of a few binary orthogonal arrays.
+\href{https://arxiv.org/abs/1604.06117v1}{arXiv:1604.06117v1} (2016), Table~1, p.~13.
+\bibitem{kop} D.~S.~Krotov, F.~\"Ozbudak, and V.~N.~Potapov.
+Generalizing the Bierbrauer--Friedman bound for orthogonal arrays.
+\href{https://arxiv.org/abs/2411.16559v3}{arXiv:2411.16559v3} (2025).
+\end{thebibliography}
+\end{document}
