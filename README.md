@@ -44,3 +44,7 @@ The Python script recomputes the seven numerical exclusions and takes the exact 
 Jason Gray. Assisted by OpenAI Astra and Anthropic Claude.
 
 The [MIT license](LICENSE) covers the code. The manuscript and PDF use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+## Additional dated drafts — 26 December 2026
+
+- [Shared columns at binary index 48](research-drafts/shared-columns-index-48/README.md): dated research manuscript, exact source and checker material with explicit verification scope.

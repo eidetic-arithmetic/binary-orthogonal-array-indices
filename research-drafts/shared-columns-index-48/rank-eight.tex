@@ -1,0 +1,269 @@
+\section{Excluding every quotient of dimension eight}\label{sec:eight}
+
+\begin{theorem}\label{th:eight}
+Under either hypothesis of Theorem~\ref{th:main} the Fourier span
+has dimension at least nine.
+\end{theorem}
+
+We use two exact computations. The first chooses possible common
+columns, retaining an integrality condition one bit beyond the
+initial cubic. The second asks whether successively finer projected
+counts can split into the required nonnegative integers. We give
+two implementations of this second step.
+
+\subsection{Physical words and binary digits}\label{sec:digits}
+Fixing a coordinate at zero in a seventeen-column array gives a
+sixteen-column array of the required parameters. Each Fourier
+coefficient is the sum of the coefficients of its two lifts, so the
+new span lies in the puncturing of the original span. In the other
+direction the complement extension in Section~1 preserves the span
+dimension and gives only words of even weight. Theorem~\ref{th:main}
+therefore reduces the proof to excluding an even binary code of
+length seventeen and dimension eight as the Fourier span.
+
+Use the notation of Section~1 with $r=8$, so the rows of $L$ form a
+basis of this code, $w(u)=\wt(L^{\mathsf T}u)$ and $\sum_y g(y)=48$.
+In this section use the finer scale
+\[
+    d_u=W(u)/8=32\widehat g(u),\qquad
+    H=\{u:w(u)\ge10\}.
+\]
+Then $d_0=6$, the $d_u$ are integers by Lemma~\ref{lem:quad},
+and they vanish off $\{0\}\cup H$. The affine-half argument of
+Section~\ref{sec:enumeration} gives $|d_u|\le5$ for $u\ne0$.
+By Theorem~\ref{th:main} the polynomial $P=d\bmod 2$ is nonzero.
+It has degree at most three by the sign expansion above. Set
+\[
+          E=\sum_{u\in H}d_u^2,\qquad
+          B=\sum_{u\in H}(w(u)/2-5)d_u^2.
+\]
+The adjacency form of Section~\ref{sec:enumeration} and Parseval give
+\[
+  3E+4B\le17\cdot36=612,\qquad
+  36+E=32^2\E g^2\ge32^2\E g=192,\qquad B\le36.
+\]
+The two upper bounds hold for partial sums as well.
+
+For $m_S(u)=\prod_{i\in S}u_i$ let $M(u)$ be the binary column of
+its 93 values indexed by $|S|\le3$. The key extra condition is
+\begin{equation}\label{eq:bit-two}
+ M(0)+\left(\frac12\sum_{P(u)=1}m_S(u)\bmod 2\right)_{|S|\le3}
+         \ \in\ \langle M(u):u\in H\rangle_{\F}.
+\end{equation}
+Indeed
+\[
+      32g(y)=\sum_u d_u\prod_i(1-2u_i y_i).
+\]
+By finite differences each coefficient on the right is a multiple
+of 32. Hence $\sum_u m_S(u)d_u$ is divisible by four for
+$|S|\le3$. Write $d=6\mathbf 1_{\{0\}}+P+2b$ with $P$ taking
+integer values zero and one and $b$ supported in $H$.
+The sum of $P m_S$ is even since its binary degree is at most
+six on eight bits. Dividing the congruences by two gives
+\eqref{eq:bit-two} with the very same vector of unknown bits
+$b\bmod2$ in every row.
+
+\subsection{Generation by shortening}\label{sec:shorten}
+We give the completeness argument for \texttt{check\_rank\_eight.cpp}.
+A permutation of physical coordinates or a change of row basis
+preserves feasibility. Score each nonzero physical column by the
+lexicographically ordered counts of incident codewords of weights
+$2,4,\ldots,16$, starting with weight two. Incidence means a one
+in this coordinate. Each count fits into a byte since at most
+128 words are incident.
+
+Shortening at a nonzero column takes the kernel of its coordinate
+and deletes that coordinate, preserving evenness and reducing
+length and dimension by one. Through dimension seven choose any
+nonzero column of minimum score for shortening. Reversing this
+procedure starts at the zero code of length nine. For a parent in
+reduced row echelon form append zero to its rows and add one row
+with final bit one. By adding old rows its bits in the pivot
+columns can all be made zero, leaving nine free bits of odd total
+weight. The program tries all 256 choices and keeps every case in
+which the new coordinate has minimum score, including ties. This
+covers every equivalence class by induction, since a permutation
+identifying the shortened parent with a retained parent extends
+by fixing the new coordinate.
+
+To merge duplicates, the program uses nauty on the bipartite
+incidence graph of coordinates and the initial weight layers needed
+to span the code. It verifies that the returned order of the
+coordinates is a permutation, applies it and row-reduces. Only
+literally equal resulting matrices are merged. Completeness thus
+requires no assumption that this step detects all equivalences.
+The counts are
+\[
+\begin{array}{rr|rrr}
+\text{length}&\text{dimension}&\text{extensions}&
+                 \text{minimum score}&\text{retained}\\\hline
+10&1&256&256&5\\
+11&2&1280&638&21\\
+12&3&5376&2036&97\\
+13&4&24832&7021&459\\
+14&5&117504&27276&2479\\
+15&6&634624&120646&15125\\
+16&7&3872000&617792&109261
+\end{array}
+\]
+
+At dimension eight call a nonzero column eligible if some Boolean
+polynomial of degree at most three supported in $H$ is nonzero
+somewhere on its kernel. Every feasible code has an eligible
+coordinate. Otherwise every word supporting $P$ is incident to
+every nonzero column, specifying at most one word. Yet a nonzero
+polynomial of degree at most $d$ on $m\ge d$ binary variables has
+weight at least $2^{m-d}$. This is immediate at $m=d$ or $d=0$.
+For $A+x_m B$ either $B=0$ and the weight doubles, or each point of
+the support of $B$ contributes at least one, giving the induction.
+Here the minimum weight is 32.
+
+Use minimum score among eligible columns, an invariant condition.
+For the last extension the parent must admit a nonzero polynomial
+of degree at most three supported on its high words, by restriction
+to the new coordinate kernel. No parent column type occurs more
+than four times since it splits in two and the bound in
+Section~\ref{sec:carry} applies to each. The zero type occurs at
+most twice since its two extensions are zero and the new column
+type. Reapply the full column bound after extension.
+
+In the extended basis write the polynomial as $P_0(u)+zQ(u)$
+with $P_0$ in the parent space just computed and $Q$ of degree at
+most two on seven bits. Low words with $z=1$ give homogeneous
+linear equations on the remaining coefficients. The union of
+supports over a basis of the solution space gives all possible
+support points. Intersecting their physical words identifies
+precisely the ineligible nonzero columns. Require eligibility of
+the new column and the score comparison. This test uses all
+solutions, whether or not they give the next binary digit.
+
+The program then recomputes the polynomial space in eight variables
+as the nullspace of the rows $M(u)^{\mathsf T}$ for $u\notin H$
+and checks the dimension against the earlier calculation. It
+enumerates the nonzero elements by Gray order, toggling basis
+element $1+\nu_2(j)$ at step $j$ starting from zero. For each
+support it tests
+\[
+                  \sum_{P(u)=1}(w(u)/2-5)\le36
+\]
+by the bound on $B$, then \eqref{eq:bit-two} by binary elimination.
+The results, before identifying duplicate extensions except in
+the last row, are
+\[
+\begin{array}{lr}
+\text{extensions from surviving parents}&9238528\\
+\text{column bound}&7243365\\
+\text{new coordinate eligible}&2117391\\
+\text{minimum score among eligible}&517612\\ \hline
+\text{nonzero polynomials on these extensions}&4756846\\
+\text{within cost bound}&4755674\\
+\text{also passing \eqref{eq:bit-two}}&29282\\ \hline
+\text{extensions with some passing polynomial}&7310\\
+\text{retained codes}&1415
+\end{array}
+\]
+The next calculation may forget which polynomial passed. This
+enlarges its search without invalidating the exclusion.
+
+\subsection{Splitting the integer counts}\label{sec:refinement}
+For every retained code the verifier supplies an ordered basis
+whose first five vectors span a space $D$ with at most three high
+words. It searches the 97155 reduced row echelon five-spaces on
+eight bits and orders the last three vectors to keep the number
+of high words small in the early steps. It checks that the new
+basis still gives the original set of 256 distinct words.
+There are $1409,5,1$ chosen spaces with one, two and three high
+words respectively.
+
+Let $h_k$ be the sums of the table on the fibers of the first $k$
+dual coordinates. Its unnormalized transform is $W$ restricted to
+the first $k$ basis vectors' span. Since $P|_D$ would have weight
+at least four if nonzero, every $d$ on $D$ is even. At the high
+words try every choice in $\{-4,-2,0,2,4\}$, taking the first
+nonnegative by translation. Keep all nonnegative integral
+\[
+                         h_5=\tfrac14 H_5 d|_D .
+\]
+All entries are at most $\lfloor(6+3\cdot4)/4\rfloor=4$, a bound
+preserved by further subdivision.
+
+At each step from $k-1$ to $k$, put $h=h_{k-1}$. The signed
+differences $s$ are exactly the choices
+\[
+ s(x)\in\{-h(x),-h(x)+2,\ldots,h(x)\},\qquad
+ h_k(x,b)=\tfrac12\big(h(x)+(-1)^b s(x)\big).
+\]
+The new half of the transform is $H_{k-1}s$. Thus each low word
+in the new half gives a homogeneous linear equation on $s$.
+Omit zero cells. At most 48 columns remain by the total mass.
+
+The first implementation row-reduces these equations modulo three.
+A row is stored by its positive and negative masks, adding by
+$1+1=-1$, $(-1)+(-1)=1$ and cancellation. A pivot forced to zero
+in a cell of mass one is impossible. Otherwise enumerate every
+integer choice for the free entries in their stated domains, then
+every integer representative in each pivot's domain of its
+required residue. For each candidate compute the transform over
+the integers. Check zero on low words, divisibility by eight, the
+bound $|W|\le40$ and both running upper bounds on $E,B$.
+Every survivor enters the next stage.
+
+The second implementation, \texttt{lift\_mod5.cpp}, reads just
+the 1415 bases, reconstructs the initial counts by character sums
+and row-reduces modulo five. Now each domain has distinct residues,
+as it consists of at most five successive terms of step two. Once
+all free entries of a pivot row are given, there is at most one
+allowed pivot value and it can be tested at once. The same exact
+tests follow using a separate Walsh implementation. The counts
+include repeated projections from different cases.
+\[
+\begin{array}{c|r|rr|r}
+ & &\multicolumn{2}{c|}{\text{after modular equations}}&
+     \text{after all integer tests}\\
+ k&\text{input}&\bmod 3&\bmod 5&\text{both computations}\\\hline
+ 6&1469&124976&28160&27792\\
+ 7&27792&1626528&429648&422864\\
+ 8&422864&384032&0&0
+\end{array}
+\]
+At the last step 418320 of the inputs have an odd-mass cell
+forced to zero modulo five. The other 4544 have no admissible
+free assignment. This completes the proof of
+Theorem~\ref{th:eight}, with no restriction on repeated rows.
+
+\begin{corollary}\label{cor:nonperiod}
+For a containing quotient of dimension $r\ge9$, every subspace
+$K$ of dimension $r-8$ has a coset on which the sum of $g$ is
+not divisible by $2^{r-8}$. In particular at dimension nine the
+odd-multiplicity set has no nonzero translation period.
+\end{corollary}
+\begin{proof}
+Otherwise averaging over $K$ gives a nonnegative integer table of
+unchanged mean. Its Fourier transform is the restriction to
+$K^\perp$ extended by zero, so pulling back to the physical cube
+preserves strength and gives span at most eight. In dimension nine
+each such coset is a pair, giving the last assertion.
+\end{proof}
+
+This test is simultaneous. For instance if $d=32\widehat g$ is
+integral in any dimension, every eight-space $D$ has some entry
+of $H_8 d|_D$ not divisible by 32, since the corresponding averaged
+table is $H_8 d|_D/32$. Existence at index 48 remains open.
+In dimension nine the table mass is 96 and $8\mid W$ gives
+coefficients on the $1/64$ lattice. If all are multiples of $1/32$,
+the next bit $W/16\bmod 2$ can have degree four, so the cubic
+restriction used for $h_5$ need no longer vanish.
+
+\paragraph{Reproduction.}
+Use GNU C++17 with 128-bit integers and the libstdc++ bit-set
+searches, and nauty 2.9.3. The first command pair builds the two
+programs after setting the dependency prefix. Running the first
+without an output argument skips writing the ordered bases.
+\begin{verbatim}
+prefix=/workspace/math-env/science
+g++ -std=c++17 -O3 -march=native -I"$prefix/include" \
+    check_rank_eight.cpp "$prefix/lib/libnauty.a" -o /tmp/r8
+g++ -std=c++17 -O3 -march=native lift_mod5.cpp -o /tmp/l5
+leancap-run /tmp/r8 /tmp/r8.flags
+leancap-run /tmp/l5 /tmp/r8.flags
+\end{verbatim}

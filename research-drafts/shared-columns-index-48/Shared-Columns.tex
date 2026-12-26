@@ -1,0 +1,593 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs,geometry,hyperref}
+\geometry{margin=1in}
+\hypersetup{colorlinks,linkcolor=blue,urlcolor=blue}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\wt}{\operatorname{wt}}
+\title{Shared columns force larger Fourier span and finer coefficients
+at binary index forty-eight}
+\author{\small Private research manuscript prepared by OpenAI Codex at the direction of Jason Gray}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+At index forty-eight, a binary array on seventeen columns of strength
+nine or on sixteen columns of strength eight requires Fourier span at
+least nine. Some normalized Fourier coefficient lies outside
+$\frac1{16}\Z$, regardless of the span. Repeated rows are allowed.
+The first obstruction is analytic. A complete affine subspace of
+codimension two in the active spectrum would make two different
+signed marginals of the same table incompatible. The second
+obstruction is an exhaustive integer calculation. Up to translations and invertible linear changes, only three
+nonnegative integral quotient tables survive the tests on the
+coarser Fourier lattice, and each contradicts a necessary condition
+on the common generator columns. Two successive binary digits
+then reduce the dimension-eight case to 1415 codes. No integral
+subdivision of their projected tables survives, by independent
+calculations modulo three and five. General existence remains open.
+\end{abstract}
+
+\section{The assertions}
+For $f\colon\F^n\to\Z_{\ge0}$ use
+$\widehat f(u)=\E_x f(x)(-1)^{u\cdot x}$, with uniform averages.
+A nonzero $u$ with $\widehat f(u)\ne0$ is called active.
+The Fourier span is the linear span of these characters. Strength
+$t$ means that all projections on $t$ coordinates are uniform,
+equivalently all Fourier coefficients at weights $1$ through $t$
+vanish. This equivalence follows by expanding the indicator of a
+pattern as a product of the one-coordinate indicators.
+
+\begin{theorem}\label{th:main}
+Suppose $f$ has mean $3/16$ and satisfies one of the following conditions.
+\begin{enumerate}
+\item $n=17$ and $f$ has strength nine.
+\item $n=16$ and $f$ has strength eight.
+\end{enumerate}
+Then the Fourier span has dimension at least eight, and
+$16\widehat f(u)\notin\Z$ for some $u$. In the seventeen-coordinate
+case no antipodality is required.
+\end{theorem}
+
+The target parameters are $\mathrm{OA}(24576,17,2,9)$ and
+$\mathrm{OA}(12288,16,2,8)$, since index 48 means that each
+pattern occurs $48$ times on each set of $t$ coordinates.
+It suffices to consider $n=17$. On sixteen coordinates use
+$F(x,b)=f(x+b\mathbf 1)$, whose coefficients are exactly the old
+ones on the injective linear image $u\mapsto(u,\wt(u)\bmod2)$
+and vanish elsewhere. This preserves the dimension and raises
+the smallest allowed positive weight from nine to ten.
+
+Choose a subspace of the character space containing the Fourier
+span and let $L\colon\F^{17}\to\F^r$ be the surjection whose
+transpose identifies this subspace. The function $f$ is constant
+along $\ker L$ by Fourier inversion, so $f=g\circ L$ for a
+nonnegative integer table $g$ of mean $3/16$. Write $v_j$ for
+the seventeen columns of $L$. They span $\F^r$. Let
+\[
+ W(u)=\sum_y g(y)(-1)^{u\cdot y},\qquad
+ w(u)=\#\{j:u\cdot v_j=1\}.
+\]
+We have $2^{-r}W(u)=\widehat f(L^{\mathsf T}u)$ and $w(u)\ge10$
+for each active $u$. In particular, there is no three-dimensional
+linear subspace all seven of whose nonzero vectors are active.
+Such a subspace would give a weight sum of at least $70$, whereas
+seventeen linear functionals contribute at most $17\cdot4=68$.
+We will call this restriction the three-space condition.
+
+The proof of Theorem~\ref{th:main} has two independent parts.
+Sections~\ref{sec:coset} and~\ref{sec:carry} show that $8\mid W(u)$
+for every choice of quotient of dimension $r\ge7$.
+Section~\ref{sec:enumeration} excludes $16\widehat f\in\Z$ pointwise
+in all dimensions. If the span had dimension at most seven, we
+could choose a containing subspace of dimension seven. Then
+$8\mid W$ would give $16\widehat f\in\Z$ everywhere, a contradiction.
+Section~\ref{sec:eight} applies both parts to raise the dimension
+bound to nine (Theorem~\ref{th:eight}).
+
+\section{Two signed marginals of one table}\label{sec:coset}
+
+A set of nonzero binary vectors is sum-free when it contains no
+$a,b,a+b$. If the active set of a function $h$ is sum-free and
+$m=\E h$, Fourier expansion gives $\E(h-m)^3=0$. The same conclusion
+holds if the active weights are at least $d$ in length $N$ with
+$3d>2N$, since three vectors with sum zero have total weight at
+most $2N$. For a nonnegative integer table let
+$P=\E h(h-1)$ and $T=\E h(h-1)(h-2)$. The moment identity becomes
+\begin{equation}\label{eq:cubic}
+ T+3(1-m)P=m(1-m)(2m-1).
+\end{equation}
+In particular $0<m<1/2$ is impossible. This is the classical
+correlation-immunity argument of Fon-Der-Flaass and Khalyavin.
+
+\begin{lemma}\label{lem:affine}
+Let $g$ be any nonnegative integer table on $\F^r$ of positive
+mean $\lambda$ satisfying the three-space condition. If an affine
+subspace of codimension $c\ge2$ is entirely active, then
+\[
+                     2^c\lambda\ \ge\ \frac{1+\sqrt5}{4}.
+\]
+In particular a table of mean $3/16$ admits no such subspace of
+codimension two.
+\end{lemma}
+\begin{proof}
+Such a subspace cannot contain zero. Choose coordinates making
+it $(e_1+e_2)\times\F^{r-c}$, using the first two unit vectors
+in $\F^c$. We write $00,10,01,11$ for the core labels on their
+span, setting the remaining $c-2$ entries to zero. For $a\in\F^c$
+and $y\in\F^{r-c}$ put
+\[
+ h(y)=\sum_a g(a,y),\qquad
+ h_i(y)=\sum_a(-1)^{a_i}g(a,y)\qquad(i=1,2).
+\]
+Let $A$ be the nonzero Fourier support of $h$. It is sum-free,
+since an active plane in the $00$ slice together with any vector
+in the $11$ slice would violate the three-space condition.
+Thus $m=\E h=2^c\lambda$ obeys~\eqref{eq:cubic}.
+
+For every $v\in A$, at least one of
+$\widehat{h_1^2}(v),\widehat{h_2^2}(v)$ vanishes. Otherwise
+convolution gives $x,x+v$ in the support of $\widehat h_1$ and
+$z,z+v$ in the support of $\widehat h_2$. The vectors
+$(00,v),(10,x),(01,z)$ span an active three-space, since the
+remaining two sums are in the $11$ slice.
+Partition $A=A_1\sqcup A_2$ so that $\widehat{h_i^2}$ vanishes on
+$A_i$. Let $b_i$ be the restriction of the Fourier expansion of $h$
+to $A_i$. Sum-freeness gives
+$\E h b_i^2=m\|b_i\|_2^2$, and orthogonality gives
+\[
+ \|b_i\|_2^2=\E (h-h_i^2)b_i.
+\]
+Pointwise $|h-h_i^2|\le h(h-1)$. Indeed $|h_i|\le h$, and if
+$h=1$ then $h_i=\pm1$ by integrality. Weighted Cauchy--Schwarz,
+with zero contribution on $h=0$, gives
+\[
+ \|b_i\|_2^4\le
+ \E\!\left[\frac{(h-h_i^2)^2}{h}\right]\E h b_i^2
+ \le (T+P)m\|b_i\|_2^2.
+\]
+Consequently
+\[
+  m(1-m)+P=\operatorname{Var} h
+ \le 2m(T+P)=2m\big[m(1-m)(2m-1)+(3m-2)P\big].
+\]
+If $0<m<(1+\sqrt5)/4$, both $2m(2m-1)$ and $2m(3m-2)$ are
+strictly below one, a contradiction. In particular $m=3/4$ would
+give $3/16+P\le9/64+3P/8$. Both signed marginals have to come from
+the same nonnegative integer table.
+\end{proof}
+
+\section{The quadratic carry vanishes in every dimension at least seven}
+\label{sec:carry}
+
+We include the reduction to the affine case to make the hypotheses
+explicit. It is the projection and quadratic-form argument of
+\emph{What remains in a seven-dimensional index-48 quotient},
+Sections 2--7, with the free dimension allowed to increase.
+The new exclusion of its surviving nonzero type is
+Lemma~\ref{lem:affine}.
+
+For every nonzero column type $p$, at most two of the seventeen
+columns belong to $\{0,p\}$. Indeed summing $g$ over the cosets
+of $\langle p\rangle$ gives an integer table of mean $3/8$.
+The retained characters are precisely those annihilating $p$.
+Project the generator columns and delete the columns that become
+zero. The remaining columns still span, and pulling the summed
+table back by this map preserves its mean and minimum active
+weight ten. If at least three columns had been deleted, the
+remaining length would be at most fourteen, contradicting
+\eqref{eq:cubic}.
+
+Let $r\ge7$. The total of $g$ is $3\cdot2^{r-4}$. If
+$\sigma=\sum_y g(y)y\in\F^r$ is nonzero, then $W(u)\equiv2\pmod4$
+on $u\cdot\sigma=1$. This contains an affine subspace of
+codimension two, contrary to Lemma~\ref{lem:affine}. Thus $4\mid W$.
+Expanding $(-1)^{u\cdot y}=\prod_i(1-2u_i y_i)$ shows that
+\[
+ W(u)/4\equiv Q(u)\pmod2,
+ \qquad Q(0)=0,\quad \deg Q\le2 .
+\]
+Here the degree-one coefficients are integral after the division
+because $\sigma=0$, and the constant is even.
+Every point with $Q=1$ is active.
+
+\begin{lemma}\label{lem:quad}
+The form $Q$ is identically zero. Hence $8\mid W$.
+\end{lemma}
+\begin{proof}
+Write $2s$ for the rank of the alternating polar form. Splitting
+off symplectic planes leaves the radical, on which $Q$ is linear.
+If this linear function is nonzero, a radical coordinate absorbs
+the linear terms on the planes, giving $Q=\sum_{i=1}^s
+u_{2i-1}u_{2i}+u_{2s+1}$. Otherwise each plane, after a basis
+change, is $ab$ or $a+b+ab$, and pairs of planes of the second
+kind may be replaced by two of the first. For the last assertion,
+the diagonal in the sum of two identical planes is a totally
+singular plane. Pair one singular basis vector with a vector of
+polar product one, adding the first vector as necessary to make
+its partner singular. Their orthogonal complement contains a
+nonzero singular vector from the diagonal after orthogonal
+projection, so is hyperbolic as well.
+
+For $s\ge3$ a nonzero linear functional is one on at most
+$\frac12(1+1/(2^s-1))\le4/7$ of the $Q=1$ locus.
+Indeed the normalized Walsh coefficients of $(-1)^Q$ have modulus
+zero or $2^{-s}$, by multiplying the two-variable transforms
+and the radical character. Apply this to $(1-(-1)^Q)/2$.
+But $17\cdot4/7<10$. For $s=0$ a nonzero form, and for $s=1$
+a hyperbolic form vanishing on its radical, the locus contains
+an affine subspace forbidden by Lemma~\ref{lem:affine}.
+
+In the other cases write the active locus as $X\times\F^t$,
+where $X$ is the locus in the displayed essential coordinates.
+Call a column $(a,b)$ an outside column if its tail $b$ is
+nonzero, and let $\ell$ be their number. They span the tail,
+so $\ell\ge t$. Count the contribution to the sum of the
+weights over $X$, averaged over the free variables. Each outside
+column contributes $|X|/2$.
+For $s=1$ and an elliptic plane, $|X|=3$, and only the three
+nonzero core types attain two. Thus the sum is at most
+$6\cdot2+11\cdot3/2<30$. For $s=2$ and an elliptic form,
+$|X|=10$, the maximum is six and $t\ge3$, giving at most
+$17\cdot6-3<100$. These maxima follow from the same two-variable
+transforms.
+
+For the three remaining cases put
+\[
+ E=\sum_{y\in X}\E_z(w(y,z)-10),\qquad
+ K_b(y)=\sum_{j:b_j=b}(-1)^{a_j\cdot y}.
+\]
+For any nonzero $b$, positivity of $w-10$ and its Fourier
+coefficient in the tail give
+$E\ge\frac12\sum_{y\in X}|K_b(y)|$.
+When all occurring nonzero tails are independent, these lower
+bounds add, by minimizing the weight over their signs at each $y$.
+
+\smallskip
+\noindent\emph{A nonzero radical term with $s=1$.}
+Here $X=\{(a,b,1+ab)\}$ has four points. Exactly three column
+types contribute three and all others at most two, as is seen by
+listing the four points. Thus $6\cdot3+11\cdot2=40$ is necessary.
+All three maximizing types occur twice and $E=0$.
+No sum of two character signs can vanish on all of $X$, since
+$X$ affinely spans three dimensions and hence no two restrictions
+are opposite. Each nonempty outside group therefore has size at
+least four. At least four groups are needed, exceeding the eleven
+remaining columns.
+
+\smallskip
+\noindent\emph{A nonzero radical term with $s=2$.}
+Here $X$ is the graph of $1+ab+cd$ on four variables. Each
+column contributes at most ten, so $E\le10-2\ell$ and
+$2\le\ell\le5$. A singleton group would give $E\ge8$,
+which is impossible. Thus $\ell\ge4$ and some group has size
+two. Any two character restrictions have correlation sum at least
+$-4$ by the four-variable transform, so they agree at least six
+times. The two-column group gives $E\ge6>10-2\ell$.
+
+\smallskip
+\noindent\emph{The hyperbolic form with $s=2$ and zero radical term.}
+Use the sum of two elliptic planes, so $X$ consists of the two
+disjoint triangles of nonzero points in the complementary planes.
+The maximum contribution is four, hence $E\le8-\ell$ and
+$3\le\ell\le8$. Every group of odd size costs at least three
+in $E$, and a pair at least two, since the correlation sum is at
+least $-2$. For $\ell=7,8$ one of the at least three groups has
+size at most two, a contradiction. For $\ell=6$, $E\le2$ excludes odd groups, so there
+must be three pairs on independent tails, giving $E\ge6$.
+
+For $\ell\le5$ the outside signs form a translate of a binary
+linear code of dimension $t\ge3$ in length $\ell$. For each
+$y\in X$ some choice of $z$ zeros a systematic set of $t$ bits.
+Thus the average outside weight $\ell/2$ exceeds its minimum
+by at least $t-\ell/2$, so $E\ge6(t-\ell/2)$. Comparison with
+$8-\ell$ leaves only $t=3,\ell=5$ with equality. Every translate
+then has minimum weight two for $y\in X$. A rank-two parity check
+matrix has at least two distinct nonzero column types. A syndrome
+of distance two must be a missing nonzero type, so at most one
+such syndrome exists. The syndrome is linear in $y$ and cannot be
+constant nonzero on a triangle. This proves the lemma.
+\end{proof}
+
+\section{Excluding coefficients on the lattice of multiples of one sixteenth}
+\label{sec:enumeration}
+
+This part is independent of Lemmas~\ref{lem:affine}
+and~\ref{lem:quad}. Choose the quotient of dimension exactly
+the Fourier span and suppose that
+$d_u=16\widehat g(u)$ is integral for all $u$.
+Thus $d_0=3$. We establish four necessary conditions.
+\begin{enumerate}
+\item For $u\ne0$, $|d_u|\le2$.
+Indeed $|d_u|\le3$ by nonnegativity. Equality would put all mass
+on one side of $u$. After translation and a linear change of
+coordinates, let the occupied half be $x_1=0$. The restriction
+there has mean $3/8$, and each active character of this restriction
+lifts to both characters above it, with the first coordinate
+character also active. By the three-space condition its active set
+is sum-free, contradicting~\eqref{eq:cubic}.
+\item $\sum_u d_u^2\le60$. Let $\mathcal A f$ sum the values
+of $f$ over the seventeen neighbors. Its Fourier eigenvalues are
+$17-2w$. Nonnegativity of $\E f\mathcal A f$ implies
+$3\sum_{u\ne0}d_u^2\le17\cdot9$ and proves the claim.
+\item There is no active three-space.
+\item For the unnormalized Walsh matrix $H_r$ with entries
+$(-1)^{u\cdot x}$, $H_rd=16g$ is nonnegative and divisible by
+sixteen entrywise. Every restriction of $d$ to a linear subspace
+of dimension $k$ still has $H_k d|_{\F^k}\ge0$, since this
+Walsh inverse is a positive multiple of the projected counts.
+Divisibility by sixteen is imposed only at a terminal dimension.
+\end{enumerate}
+
+\subsection{An exhaustive prefix calculation}
+
+The exact integer verifier is \texttt{check\_coarse\_spectrum.cpp}.
+Its search and final checks are specified here.
+Identify binary vectors with integer masks, the first coordinate
+being the least significant bit. Use the order
+$0<-1<1<-2<2$ for entries away from the origin.
+Choose the lexicographically greatest tuple under invertible
+linear changes of character coordinates and multiplication by a
+character, the latter corresponding to a translation of the table.
+Every initial block of length $2^k$ is itself greatest under the
+same operations on $k$ variables, since any such operation extends
+to the full space. The entry at the start of every new half must be
+positive. There is an active vector outside every proper prefix
+space by the definition of the Fourier span. It may be moved to
+that position and its sign chosen independently of earlier basis
+signs. Its magnitude is maximal among all entries in the new half
+and at most the first basis entry.
+
+For clarity, the test \texttt{Canonical::maximal} constructs the
+images and signs of an ordered basis one at a time. Assume the
+first $b=2^j$ entries tie the stored tuple. Every unused image of
+the next basis vector outside the old span gives a possible new
+block of size $b$. Its initial sign can be taken positive whenever
+the entry is nonzero, since a negative sign loses immediately.
+A greater block disproves maximality, a smaller one needs no
+continuation, and tied blocks recurse. This covers every possible
+lexicographic improvement.
+
+Starting from $(3)$, extend each retained tuple $d$ of size $2^k$
+by a new half $b$ of the same size. With $a=H_kd$, nonnegativity
+of the new inverse is precisely
+\[
+ -a\le H_kb\le a.
+\]
+Enumerate integer $b$ in this interval with the magnitude,
+initial-entry and energy restrictions above. The following
+recursion avoids an independent search over all entries.
+For any Walsh block with lower and upper bounds $(l_0,l_1)$ and
+$(h_0,h_1)$ on its transform, write the transform as
+$(p+q,p-q)$, where $p,q$ are the transforms of the two halves.
+First enumerate the left half with
+\[
+ \left\lceil(l_0+l_1)/2\right\rceil\le p\le
+ \left\lfloor(h_0+h_1)/2\right\rfloor .
+\]
+With $p$ fixed the right half has exactly the intervals
+\[
+ \max(l_0-p,p-h_1)\le q\le\min(h_0-p,p-l_1).
+\]
+At size one enumerate the integers in the resulting interval.
+These are \texttt{descend} and \texttt{arrive} in the verifier.
+
+Any newly completed active three-space would meet the old half
+in an active plane $\{0,u,v,u+v\}$, with the three nonzero
+entries active. The other four points would be a full coset of
+this plane in the new half. Reject a nonzero entry if it is the
+last of such a quadruple. This tests the three-space condition
+exactly. Retain the lexicographically greatest tuples and test
+each for entrywise divisibility of the inverse by sixteen.
+An energy of sixty precludes any later nonzero entry.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Dimension & Before lexicographic test & Retained & Integral inverse $H_kd/16$\\
+\midrule
+1&2&2&0\\
+2&7&7&0\\
+3&56&17&0\\
+4&560&38&0\\
+5&4729&56&0\\
+6&9008&36&1\\
+7&1843&11&1\\
+8&472&3&1\\
+9&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The zero at dimension nine rules out every larger dimension,
+as the initial block of a lexicographically greatest full tuple
+would have survived. Dimension zero cannot give the nonintegral
+mean $3/16$.
+
+\subsection{The same seventeen columns must serve every character}
+
+Here are the final tests, implemented by
+\texttt{reject\_by\_columns}. For each integral tuple choose
+a set $B$ of active messages. At dimension six take the nonzero
+messages with odd $d_u$. At dimension seven take those with odd
+$d_u$ for which the bit of value $16$ vanishes, excluding zero.
+At dimension eight take all active messages. For a column type
+$v$ set $c(v)=\sum_{u\in B}(u\cdot v\bmod2)$. Direct enumeration
+gives the following counts of types, including zero.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+Dimension & $|B|$ & $c=0$ & $c=12$ & $c=16$ & $c=24$\\
+\midrule
+6&27&1&36&27&0\\
+7&27&2&72&54&0\\
+8&45&1&0&45&210\\
+\bottomrule
+\end{tabular}
+\end{center}
+In dimension eight $17\cdot24<45\cdot10$, a contradiction.
+In the other two cases $270\le\sum_{u\in B}w(u)\le272$.
+A contribution below sixteen would lose at least four, so the
+total is $272$. The vector of parities of $w(u)$ on $B$ is a
+linear functional, given by the sum of the seventeen columns.
+It cannot have weight two by the table. Thus the weights are
+ten except for one twelve.
+
+The function $\binom{w(u)}2\bmod2$ is quadratic with zero
+constant term in the message bits, since it sums the products
+of the column bits over unordered pairs of positions. On $B$
+its values would all be one except for a single zero. To test this
+condition, form the binary vectors $(u_i u_j)_{u\in B}$ for
+$1\le i\le j\le r$. Their span has dimension $20$ at $r=6$
+and $21$ at $r=7$. In each case adjoining any one of the
+$27$ vectors $\mathbf1+e_b$ increases the dimension by one,
+as checked by binary elimination. This is the final contradiction.
+It uses no assumption that the two sections are isomorphic.
+This completes the proof of Theorem~\ref{th:main}.
+
+\paragraph{Independent check.}
+The second implementation \texttt{independent\_search.cpp}
+propagates integer intervals in both directions on the Walsh circuit.
+At each gate $p=a+b,\ q=a-b$ it intersects the ranges for $p,q$
+with the forward sum and difference ranges and those for $a,b$ with
+the integer parts of the ranges for $(p+q)/2,(p-q)/2$. In a
+forbidden quadruple three forced nonzero values force the other
+value to zero. Any solutions remain after each of these intersections.
+The search branches over every value of a shortest unresolved
+coefficient interval, checks both signs of each basis image, and
+uses direct character sums to check the inverse. It reproduces the
+entire table above.
+
+The companion \texttt{check\_terminals.py} supplies four explicit
+eleven-point subsets of $B$ in each of dimensions six and seven.
+Their common intersection is empty. Every monomial $u_i u_j$
+has even sum on each subset. Thus for each $b\in B$ some one of
+these subsets omits $b$, on which $\mathbf1+e_b$ has odd sum.
+This gives a second certificate of each failed interpolation.
+
+\section{Reproducing the first exclusion and testing cubic examples}
+
+Compile and run the accompanying exact C++17 verifier.
+\begin{verbatim}
+c++ -std=c++17 -O3 check_coarse_spectrum.cpp -o /tmp/oa16
+c++ -std=c++17 -O3 independent_search.cpp -o /tmp/oa16b
+leancap-run /tmp/oa16
+leancap-run bash -c '/tmp/oa16b 2>/tmp/oa16-terminal'
+python3 -B check_terminals.py /tmp/oa16-terminal
+python3 -B check_shared_marginals.py
+\end{verbatim}
+The C++ verifier uses only standard integer arithmetic. It constructs
+the prefixes afresh, verifies the counts and checks the terminal
+tables without external data, optimization software or a stored
+list of classes. The proof of the lattice exclusion is
+computer-assisted. The Python script separately checks the finite
+arithmetic of the quadratic profiles and the examples below.
+No formal proof assistant is needed to run either program.
+
+For a quotient of dimension eight, $8\mid W$ and some $W/8$
+is odd. Consequently $W/8\bmod2$ is a nonzero polynomial of
+degree at most three with zero constant term, by the same product
+expansion and integer finite differences. It must have degree
+exactly three, since the proof of Lemma~\ref{lem:quad} excludes
+the active locus of any nonzero polynomial of degree at most two
+with zero constant term. For instance, the cubic $u_1u_2u_3$ passes the forced
+weight tests. Put $b=e_1+e_2+e_3$ and choose the columns
+$e_1,e_2,e_3$ and the pairs $p,p+b$ for
+\[
+ p\in\{e_4,e_5,e_6,e_7,e_8,e_4+e_5,e_6+e_7\}.
+\]
+They are distinct, span dimension eight, and sum to zero. Every
+message with first three bits $111$ has weight $3+7=10$.
+Even the three-space condition and full span can hold for an
+enlarged set of high messages containing a triangle. Add
+$(110,10100),(101,01010)$ and their sum. All three have weight
+ten. The enlarged set spans, and a three-space whose seven
+nonzero points belonged to it would project injectively onto
+the first three bits. This is impossible since the projection
+misses $001$.
+
+The cubic is also a genuine parity pattern of a nonnegative table
+when the physical weight tests on its other coefficients are
+dropped. Let $U=\langle e_1,e_2,e_3\rangle$ and
+$V=U+\langle e_4\rangle$. Take
+\[
+ g=\mathbf1_V+\mathbf1_{V+e_5}+\mathbf1_{V+e_6}
+       +(-1)^{b\cdot x}\mathbf1_U.
+\]
+The three cosets are disjoint and $U\subset V$, so this table
+is nonnegative of mass $48$. The three coset transforms are
+multiples of sixteen, while the signed term contributes eight
+precisely on $b+U^\perp$. Its other active characters include
+$V^\perp\setminus\{0\}$, so it violates the three-space condition.
+
+In fact the displayed columns cannot realize even the complete
+$111$ slice by any choice of the other coefficients.
+The following sharper test illustrates why.
+
+\begin{lemma}\label{lem:rank8slice}
+Let $g$ be a nonnegative integer table on $\F^8$ of mean $3/16$
+satisfying the three-space condition and $8\mid W(u)$ for every $u$.
+Suppose every vector of an affine subspace $B$ of codimension three
+is active. Then $B$
+lies in the linear span of the remaining active vectors modulo
+the direction space of $B$.
+\end{lemma}
+\begin{proof}
+Suppose otherwise. Choose three core coordinates such that
+$B=(b,\F^5)$, and a core vector $p$ with $p\cdot b=1$ for which
+every other active core label annihilates $p$. For $a\in\F^3$
+and $y\in\F^5$ put $h(y)=\sum_a g(a,y)$. As in
+Lemma~\ref{lem:affine}, the active set of $h$ is sum-free.
+Here $\E h=3/2$, so $\E(2h-3)^3=0$.
+The function
+\[
+ R(h)=\frac{(2h-3)^3-(2h-3)}{12}+2-h
+\]
+has mean $1/2$. On $h=0,1,2,3,4,5$ its values are
+$0,1,0,1,8,25$ and it increases thereafter.
+Thus $\sum_y R(h(y))=16$ forces $h\le4$ and at most two values
+equal to four.
+
+Fourier inversion in the core, using the assumption on the other
+labels, gives
+\[
+ g(a,y)-g(a+p,y)=(-1)^{b\cdot a}\Delta(y),
+ \qquad \Delta(y)=g(0,y)-g(p,y).
+\]
+Each of the four pairs $\{a,a+p\}$ contributes at least
+$|\Delta(y)|$ to $h(y)$. Consequently $\Delta$ takes only
+$0,\pm1$ and has support of size at most two. But
+$W(b,z)=4\sum_y\Delta(y)(-1)^{z\cdot y}$ is nonzero for
+every $z$ and divisible by eight by Lemma~\ref{lem:quad}.
+An empty support contradicts activity. A singleton support violates divisibility. For two distinct
+points a sign can be chosen to make their contributions cancel.
+This proves the lemma.
+\end{proof}
+For the displayed columns, every core label of Hamming weight
+one gives physical weight eight, because each of the seven pairs
+contributes one. Thus all remaining active labels would have
+even core weight, contradicting Lemma~\ref{lem:rank8slice}.
+We next exclude dimension eight without prescribing any slice.
+
+\input{rank-eight}
+
+\paragraph{Background.}
+The projection, column cap and low-rank quadratic case analysis
+adapt the local papers \emph{A quadratic carry excludes the
+six-dimensional Fourier quotient} and \emph{What remains in a
+seven-dimensional index-48 quotient} in
+\texttt{continuation-third/fourier}. The correlation-immunity
+bound used here is due to D.~G.~Fon-Der-Flaass,
+\emph{A bound on correlation immunity}, Siberian Electronic
+Mathematical Reports 4 (2007), 133--135, and A.~V.~Khalyavin,
+\emph{Estimates of the capacity of orthogonal arrays of large
+strength}, Moscow University Mathematics Bulletin 65 (2010),
+130--131. Its needed moment form is proved above.
+\end{document}
